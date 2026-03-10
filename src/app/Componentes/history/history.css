@@ -1,0 +1,55 @@
+@media (min-width: 2000px) {
+  .twok\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Lightbox slide track: two images side-by-side (each 50% = container width) */
+.slide-track {
+  width: 200%;
+  height: 80vh;
+  overflow: hidden;
+  display: flex;
+}
+
+@keyframes slide-left {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+@keyframes slide-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0%); }
+}
+.slide-left {
+  animation: slide-left 300ms ease forwards;
+}
+.slide-right {
+  animation: slide-right 300ms ease forwards;
+}
+
+/* overlay que tapa la franja superior donde suele aparecer el título/ytp-chrome-top */
+.video-frame .yt-overlay-top {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 56px; /* ajustar según necesidad */
+  background: linear-gradient(rgba(242,241,238,1), rgba(242,241,238,0));
+  pointer-events: none; /* permiten clics hacia el iframe */
+  z-index: 10;
+}
+
+/* overlay que tapa watermark / logo en esquina inferior derecha */
+.video-frame .yt-overlay-bottom-right {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 120px; /* ajustar tamaño para cubrir watermark */
+  height: 36px;
+  background: rgba(242,241,238,1); /* mismo color del fondo o poster */
+  border-radius: 4px;
+  pointer-events: none;
+  z-index: 10;
+}
+/* opcional: limitar la altura global del wrapper */
+.video-frame iframe { display:block; }

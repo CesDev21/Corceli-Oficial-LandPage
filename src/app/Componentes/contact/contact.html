@@ -1,0 +1,54 @@
+<section class="flex flex-col md:flex-row w-full md:h-screen">
+  <!-- Imagen primero en mobile, segundo en desktop -->
+  <div class="sm:w-1/2 min-h-100 sm:min-h-full order-1 md:order-2">
+    <img
+      src="/assets/images/A0021223.webp"
+      alt="Contact us"
+      class="w-full h-full object-cover object-top"
+      style="object-position: top center;"
+    />
+  </div>
+
+  <!-- Contacto segundo en mobile, primero en desktop -->
+  <div
+    class="flex flex-col justify-center items-start px-6 py-8 sm:px-10 sm:py-12 md:px-16 md:py-16 lg:px-24 lg:py-24 xl:px-32 xl:py-32 2xl:px-45 gap-5 sm:w-1/2 order-2 md:order-1"
+  >
+    <!-- 1. Título -->
+    <div>
+      <h1
+        class="text-xl lg:text-2xl 2xl:text-4xl font-light select-none"
+        style="font-family: var(--font-Monserrat); color: var(--black-corceli)"
+      >
+        Contact us
+      </h1>
+    </div>
+
+    <!-- 2. Info -->
+    <div
+      class="flex flex-col gap-4 text-lg lg:text-xl 2xl:text-2xl"
+      style="font-family: var(--font-Cormorant-light); color: var(--black-corceli)"
+    >
+      <div class="flex flex-col gap-0 select-none">
+        <span class="wrap-break-word font-light">Corceli Knitwear Factory</span>
+        <span class="wrap-break-word font-light">Pasaje. Julio Vega Solis Lt. A4.</span>
+        <span class="wrap-break-word font-light">Chorrillos (15054) Lima</span>
+        <span class="wrap-break-word font-light">Peru</span>
+        <span class="wrap-break-word font-light">Tel: (+51) 981183776</span>
+        <span class="wrap-break-word font-light">RUC: 20169044733</span>
+        <span class="wrap-break-word font-light">mail: corceli@corceli.com.pe</span>
+      </div>
+    </div>
+
+    <!-- 3. Botón -->
+    <div>
+      <a
+        href="mailto:corceli@corceli.com.pe?subject=Prueba%20de%20mensaje%20por%20la%20nueva%20pagina%20web&body=Hola%20Soy%20cesar%20de%20pcp%2C%0D%0ANo%20responder%20este%20mensaje%20:D.%0D%0A%0D%0ASaludos%2C%0D%0A%5Bchau%5D"
+        class="bg-black text-white text-xl px-6 py-2 rounded lg:text-2xl lg:px-6 lg:py-3 font-light cursor-pointer transition-transform duration-200 hover:scale-105 inline-block select-none"
+        style="font-family: var(--font-Cormorant-light)"
+        role="button"
+      >
+        Email
+      </a>
+    </div>
+  </div>
+</section>

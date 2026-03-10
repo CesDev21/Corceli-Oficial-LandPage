@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  /* Primary colors */
+  --black-corceli: #4e4d4b;
+  --beige-corceli: #f2f1ee;
+
+  /* Secondary colors */
+  --orange-corceli: #f59d0f;
+  --gray-corceli: #b2b2b2;
+
+  /* Fuentes */
+  --font-cairo-light: 'Cairo', sans-serif;
+  --font-cairo-regular: 'Cairo', sans-serif;
+  --font-cairo-bold: 'Cairo', sans-serif;
+  --font-cairo-black: 'Cairo', sans-serif;
+
+  --font-Monserrat: 'Montserrat', sans-serif;
+  --font-Cormorant: 'Cormorant', sans-serif;
+  --font-Cormorant-light: 'Cormorant', sans-serif;
+
+
+  /* Breakpoints */
+  --sm: 640px;
+  --md: 768px;
+  --lg: 1024px;
+  --xl: 1280px;
+  --2xl: 1536px;
+  --2xlplus: 2500px;
+}
+

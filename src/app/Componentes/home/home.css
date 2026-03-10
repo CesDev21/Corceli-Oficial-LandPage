@@ -1,0 +1,28 @@
+@media (min-width: 2000px) {
+  .twok\:grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Lightbox slide track: two images side-by-side (each 50% = container width) */
+.slide-track {
+  width: 200%;
+  height: 80vh;
+  overflow: hidden;
+  display: flex;
+}
+
+@keyframes slide-left {
+  from { transform: translateX(0%); }
+  to { transform: translateX(-50%); }
+}
+@keyframes slide-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0%); }
+}
+.slide-left {
+  animation: slide-left 300ms ease forwards;
+}
+.slide-right {
+  animation: slide-right 300ms ease forwards;
+}

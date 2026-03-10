@@ -1,0 +1,267 @@
+<section class="flex flex-col w-full">
+  <!-- 1. Video + Texto (estructura similar a Home: section raíz y max-w centrado) -->
+  <div class="max-w-500 mx-auto flex flex-col justify-center items-start gap-8 py-10 px-10">
+    <!-- Video -->
+    <div class="w-full lg:w-3/3 flex justify-center">
+      <div class="mx-auto" style="width: 100%; max-width: 1280px; aspect-ratio: 16/9">
+        <iframe
+          id="yt-player-full"
+          src="https://www.youtube-nocookie.com/embed/TmDKbUrSYxQ?rel=0&modestbranding=1&enablejsapi=1&autoplay=1&controls=0&mute=1&loop=1&playsinline=1&playlist=TmDKbUrSYxQ"
+          title="Historia - Video1"
+          class="w-full h-full block pointer-events-none select-none"
+          style="border: 0; display: block"
+          allow="
+            accelerometer;
+            autoplay;
+            clipboard-write;
+            encrypted-media;
+            gyroscope;
+            picture-in-picture;
+            web-share;
+          "
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Texto -->
+    <div class="w-full lg:w-1/1 flex flex-col gap-8 justify-start max-w-7xl mx-auto">
+      <h2
+        class="text-xl lg:text-2xl 2xl:text-4xl select-none"
+        style="font-family: var(--font-Monserrat); margin-top: 0; color: var(--black-corceli)"
+      >
+        Our Story
+      </h2>
+      <div
+        class="flex flex-col gap-6 text-lg lg:text-xl 2xl:text-2xl select-none"
+        style="font-family: var( --font-Cormorant-light); color: var(--black-corceli)"
+      >
+        <p>
+          Founded in 1993 in Lima, Peru, Corceli S.A.C. stands as a premier manufacturer of high-end
+          knitwear. Born in a country with a profound, millenary textile heritage, our factory was
+          established with a clear vision: to elevate the exceptional quality of native Peruvian
+          fibers and introduce them to the global luxury market.
+        </p>
+        <p>
+          With over three decades of continuous operation, Corceli has evolved from a specialized
+          workshop into an advanced, export-driven manufacturing hub. Our journey is defined by
+          long-standing collaborations with discerning fashion houses and contemporary brands across
+          the United States, Europe, and beyond clients who demand nothing short of manufacturing
+          excellence.
+        </p>
+        <p>
+          Decades of meticulous product development have culminated in an extensive proprietary
+          archive. Today, our technical library holds thousands of physical and digital stitch
+          developments, complex prototypes, and precision patterns. This profound historical
+          know-how enables our engineering team to solve intricate design challenges and bring even
+          the most ambitious creative concepts to life.
+        </p>
+        <p>
+          Today, Corceli's philosophy remains unwavering: to merge the world's finest raw
+          materials—such as Baby Alpaca, Wool, and premium Pima Cotton with cutting-edge industrial
+          technology. By pairing artisanal hand-finishing with modern digital precision, we proudly
+          offer international brands the ultimate 'Made in Peru' luxury manufacturing experience.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Video full width (igual que solicitaste) -->
+  <section class="w-full ">
+    <div class="w-full h-[calc(100svh-80px)]" style="aspect-ratio: 16/9">
+      <!-- iframe con id para controlar via YouTube IFrame API -->
+      <video
+        id="home-video"
+        class="w-full h-full block pointer-events-none select-none object-cover lg:object-cover transform transition-transform duration-700 ease-in-out"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label="Historia Video2"
+        style="border: 0; display: block; background-position: top center"
+      >
+        <source src="/assets/videos/Video_clean.mp4" type="video/mp4"/>
+      </video>
+    </div>
+  </section>
+
+  <!-- 3. Grid de imágenes (copia exacta del grid de Home) -->
+  <div
+    class="max-w-500 mx-auto my-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 twok:grid-cols-5 gap-6"
+  >
+    @for (image of visibleImages(); let i = $index; track image.id) {
+      <img
+        [src]="image.src"
+        [alt]="image.alt"
+        class="h-80 w-75 md:h-80 lg:h-90 xl:h-95 2xl:h-100 select-none object-cover cursor-pointer transition-transform duration-200 hover:scale-105"
+        (click)="openLightbox(i)"
+      />
+    }
+  </div>
+
+  @if (hasMoreImages()) {
+    <section class="w-full flex justify-center mb-10">
+      <button
+        (click)="loadMoreImages()"
+        class="w-15 h-15 flex items-center justify-center bg-(--gray-corceli) text-(--beige-corceli) font-normal rounded-full text-4xl transition transform hover:scale-105 cursor-pointer shadow-lg"
+        style="font-family: var(--font-cairo-light)"
+        aria-label="See more images"
+        [disabled]="isLoadingMore()"
+      >
+        @if (isLoadingMore()) {
+          <span class="animate-spin rounded-full h-10 w-10 border-b-4"></span>
+        } @else {
+          <span class="flex w-auto select-none mb-2 group-hover:animate-bounce">+</span>
+        }
+      </button>
+    </section>
+  }
+</section>
+
+<!-- Lightbox modal: idéntico a Home -->
+@if (isLightboxOpen()) {
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
+    style="width: 100vw; height: 100vh; left: 0; top: 0; overflow: hidden"
+    (click)="closeLightbox()"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div
+      class="relative w-full h-full flex flex-col"
+      style="width: 100vw; height: 100vh; overflow: hidden"
+      (click)="$event.stopPropagation()"
+      (touchstart)="onLightboxTouchStart($event)"
+      (touchend)="onLightboxTouchEnd($event)"
+    >
+      <div
+        class="absolute top-0 left-0 right-0 z-60 flex items-center justify-between px-4 py-4 md:px-8 md:py-6 bg-black/50"
+      >
+        <div class="flex items-center gap-4">
+          <button
+            (click)="closeLightbox()"
+            class="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-lg bg-white/10 hover:bg-white/20 transition-transform duration-200 hover:scale-103 cursor-pointer"
+            aria-label="Close lightbox"
+          >
+            <svg
+              class="w-6 h-6 md:w-8 md:h-8 text-white"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <button
+          (click)="downloadImage()"
+          class="inline-flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-lg bg-white/10 hover:bg-white/20 transition-transform duration-200 hover:scale-103 cursor-pointer"
+          aria-label="Download image"
+        >
+          <svg
+            class="w-6 h-6 md:w-8 md:h-8 text-white"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <div class="flex-1 flex items-center justify-center px-4 md:px-16 py-20 md:py-24">
+        @if (isLightboxTransitioning()) {
+          <div class="w-full overflow-hidden">
+            <div
+              class="slide-track flex transition-transform duration-300"
+              [class.slide-left]="lightboxTransitionClass() === 'slide-left'"
+              [class.slide-right]="lightboxTransitionClass() === 'slide-right'"
+              [style.transform]="lightboxWrapperTransform()"
+            >
+              <img
+                [src]="bufferA()?.src"
+                [alt]="bufferA()?.alt"
+                class="object-contain select-none"
+                style="width: 50%; max-height: 80vh"
+              />
+              <img
+                [src]="bufferB()?.src"
+                [alt]="bufferB()?.alt"
+                class="object-contain select-none"
+                style="width: 50%; max-height: 80vh"
+              />
+            </div>
+          </div>
+        }
+        @if (!isLightboxTransitioning()) {
+          <img
+            [src]="currentLightboxImage().src"
+            [alt]="currentLightboxImage().alt"
+            class="max-w-full max-h-full object-contain select-none"
+            style="max-width: 90vw; max-height: 80vh"
+          />
+        }
+      </div>
+
+      <button
+        type="button"
+        class="hidden md:flex absolute top-1/2 left-4 lg:left-8 -translate-y-1/2 z-60 items-center justify-center w-12 h-12 lg:w-14 lg:h-14 rounded-lg bg-white/10 hover:bg-white/20 transition-transform duration-200 hover:scale-103 cursor-pointer"
+        (click)="prevLightboxImage()"
+        aria-label="Previous image"
+      >
+        <svg
+          class="w-6 h-6 lg:w-8 lg:h-8 text-white"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M15 19l-7-7 7-7"
+          />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="hidden md:flex absolute top-1/2 right-4 lg:right-8 -translate-y-1/2 z-60 items-center justify-center w-12 h-12 lg:w-14 lg:h-14 rounded-lg bg-white/10 hover:bg-white/20 transition-transform duration-200 hover:scale-103 cursor-pointer"
+        (click)="nextLightboxImage()"
+        aria-label="Next image"
+      >
+        <svg
+          class="w-6 h-6 lg:w-8 lg:h-8 text-white"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+
+      <div
+        class="absolute bottom-4 left-1/2 -translate-x-1/2 z-60 px-4 py-2 rounded-lg bg-black/50"
+      >
+        <span
+          class="text-white text-sm md:text-base font-light select-none"
+          style="font-family: var(--font-cairo-light)"
+        >
+          {{ currentLightboxIndex() + 1 }} / {{ galleryImages.length }}
+        </span>
+      </div>
+    </div>
+  </div>
+}

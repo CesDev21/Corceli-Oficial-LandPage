@@ -1,0 +1,34 @@
+/* Toast animation for copy confirmation */
+/* Solo una animación activa a la vez */
+.copy-toast.entering:not(.leaving) {
+	animation: contact-slide-in 220ms cubic-bezier(.22,.9,.27,1) forwards;
+}
+
+.copy-toast.leaving:not(.entering) {
+	animation: contact-slide-out 220ms cubic-bezier(.22,.9,.27,1) forwards;
+}
+
+@keyframes contact-slide-in {
+	from { transform: translateY(-30px) translateX(-50%) translateZ(0); opacity: 0; }
+	to   { transform: translateY(0) translateX(-50%) translateZ(0); opacity: 1; }
+}
+
+@keyframes contact-slide-out {
+	from { transform: translateY(0) translateX(-50%) translateZ(0); opacity: 1; }
+	to   { transform: translateY(-30px) translateX(-50%) translateZ(0); opacity: 0; }
+}
+
+.copy-toast .check-mark {
+	width: 1rem;
+	height: 1rem;
+	display: inline-block;
+	opacity: 0;
+	transform: translateY(4px) scale(0.9);
+	transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.copy-toast:not(.leaving) .check-mark {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+	transition-delay: 120ms;
+}
